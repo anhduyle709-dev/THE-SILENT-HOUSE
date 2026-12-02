@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>THE SILENT HOUSE — Hồ sơ Lệ Chi Viên</title>
+<link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+<div id="game"></div>
+<div id="vignette"></div>
+<div id="crosshair">＋</div>
+<div id="hud">
+  <div class="chapter">HỒ SƠ LỆ CHI VIÊN <span>• CHƯƠNG I</span></div>
+  <div id="objective">Nhiệm vụ: Nói chuyện với người quản kho</div>
+  <div class="hint" id="hint">WASD di chuyển · E tương tác · Shift chạy · J sổ điều tra</div>
+</div>
+<div id="prompt" class="hidden">[E] Tương tác</div>
+<div id="dialogue" class="panel hidden"><div class="speaker" id="speaker"></div><div id="line"></div><button id="nextLine">TIẾP TỤC ▸</button></div>
+<div id="notebook" class="panel hidden"><div class="panel-head">SỔ ĐIỀU TRA <button id="closeNotebook">✕</button></div><div id="evidenceList">Chưa có tư liệu nào được ghi nhận.</div></div>
+<div id="centerNotice" class="hidden"></div>
+<div id="startScreen">
+  <div class="title-small">MỘT HỒ SƠ BỊ LÃNG QUÊN</div>
+  <h1>THE SILENT HOUSE</h1><div class="subtitle">HỒ SƠ LỆ CHI VIÊN</div>
+  <p>Một chuyến đi vào kho văn thư cũ. Một tập hồ sơ thiếu trang.<br>Và những điều lịch sử chưa thể trả lời.</p>
+  <button id="startButton">BẮT ĐẦU ĐIỀU TRA</button>
+  <div class="disclaimer">Tác phẩm tái dựng lịch sử. Nhân vật Lâm và các tình tiết điều tra trong game là hư cấu.</div>
+</div>
+<div id="mobileControls">
+ <div id="stick"><div id="stickKnob"></div></div><button id="mobileRun">RUN</button><button id="mobileUse">E</button><button id="mobileBook">SỔ</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body></html>

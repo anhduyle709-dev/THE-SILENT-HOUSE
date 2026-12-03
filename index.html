@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>THE SILENT HOUSE — Hồ sơ Lệ Chi Viên</title>
+<link rel="stylesheet" href="./styles/main.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="game"></div>
+<div id="vignette"></div>
+<div id="crosshair">·</div>
+
+<div id="hud">
+  <div class="chapter" id="chapterLabel">HỒ SƠ LỆ CHI VIÊN</div>
+  <div id="objective">Nhiệm vụ: —</div>
+  <div class="hint" id="hint">WASD đi · Chuột nhìn · Shift chạy · E tương tác · F đèn · J sổ điều tra</div>
+</div>
+<div id="stats">
+  <div id="fragRow" title="Mảnh trang"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="meter hidden" id="sanWrap"><label>TỈNH TÁO</label><div class="bar"><i id="sanBar"></i></div></div>
+  <div class="meter hidden" id="oilWrap"><label>DẦU ĐÈN</label><div class="bar oil"><i id="oilBar"></i></div></div>
+</div>
+
+<div id="prompt" class="hidden">[E]</div>
+<div id="sub" class="hidden"></div>
+<div id="notice" class="hidden"></div>
+
+<div id="dialogue" class="panel hidden"><div class="speaker" id="speaker"></div><div id="line"></div><button id="nextLine">TIẾP TỤC ▸</button></div>
+
+<div id="reader" class="modal hidden">
+  <div class="paper">
+    <div class="paper-title" id="readerTitle"></div>
+    <div class="paper-body" id="readerBody"></div>
+    <button id="closeReader">ĐÃ ĐỌC ▸</button>
+  </div>
+</div>
+
+<div id="notebook" class="modal hidden">
+  <div class="book">
+    <div class="panel-head">SỔ ĐIỀU TRA <button id="closeNotebook">✕</button></div>
+    <div id="tabs"><button data-tab="clue" class="on">Manh mối</button><button data-tab="codex">Tư liệu lịch sử</button><button data-tab="page">Tờ 18</button></div>
+    <div id="nbContent"></div>
+  </div>
+</div>
+
+<div id="lock" class="modal hidden">
+  <div class="lockbox">
+    <div class="panel-head">KHÓA RƯƠNG</div>
+    <div id="lockDigits">
+      <div class="dg"><button class="up">▲</button><b>0</b><button class="dn">▼</button></div>
+      <div class="dg"><button class="up">▲</button><b>0</b><button class="dn">▼</button></div>
+      <div class="dg"><button class="up">▲</button><b>0</b><button class="dn">▼</button></div>
+    </div>
+    <div id="lockMsg"></div>
+    <div class="row"><button id="lockCancel">HỦY</button><button id="lockOk">MỞ</button></div>
+  </div>
+</div>
+
+<div id="choice" class="modal hidden">
+  <div class="choicebox">
+    <div class="ctitle">Trang giấy ở trong tay ngươi.</div>
+    <button id="choiceA"><b>Đặt trang giấy vào hồ sơ</b><span>Để sự thật được lưu lại, dù ngươi phải trả giá.</span></button>
+    <button id="choiceB"><b>Ném vào chậu than</b><span>Để mọi thứ im lặng, và ngươi được sống yên.</span></button>
+  </div>
+</div>
+
+<div id="card" class="hidden"><div id="cardNum"></div><div id="cardTitle"></div><div id="cardText"></div></div>
+<div id="fail" class="hidden"><div class="ft">NGƯƠI ĐÃ BỊ BÓNG OAN CHẠM VÀO</div><div id="failTip"></div></div>
+<div id="pause" class="hidden"><div>NHẤP ĐỂ TIẾP TỤC</div></div>
+<div id="fade"></div>
+
+<div id="ending" class="panel-full hidden">
+  <div class="inner">
+    <div class="small">KẾT THÚC</div><h2 id="endTitle"></h2><p id="endBody"></p>
+    <div id="endHistory"></div><button id="replay">CHƠI LẠI</button>
+  </div>
+</div>
+
+<div id="startScreen">
+  <div class="title-small">MỘT HỒ SƠ BỊ LÃNG QUÊN</div>
+  <h1>THE SILENT HOUSE</h1><div class="subtitle">HỒ SƠ LỆ CHI VIÊN</div>
+  <p>Năm 1442, một vị vua trẻ qua đời trong vườn vải.<br>Một gia tộc bị xóa sổ. Một trang hồ sơ biến mất.<br>Đêm nay, ngươi sẽ đi tìm nó.</p>
+  <div class="btns"><button id="startButton">BẮT ĐẦU ĐIỀU TRA</button><button id="continueButton" class="hidden alt">TIẾP TỤC</button></div>
+  <div id="loadMsg"></div>
+  <div class="tips">Đeo tai nghe · Chơi trong phòng tối · Nên dùng Chrome / Edge</div>
+  <div class="disclaimer">Tác phẩm hư cấu lấy cảm hứng từ vụ án Lệ Chi Viên (1442). Lâm, ông Đỗ, Bé Mai, trang tờ 18 và các hiện tượng siêu nhiên là sáng tạo. Cảnh có yếu tố đáng sợ.</div>
+</div>
+
+<div id="mobileControls">
+  <div id="stick"><div id="stickKnob"></div></div>
+  <div class="mb"><button id="mobileBook">SỔ</button><button id="mobileLamp">ĐÈN</button><button id="mobileRun">RUN</button><button id="mobileUse">E</button></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
